@@ -14,4 +14,4 @@ Designed for the default unit frames in WoW Forever 1.60.1. Settings are saved p
 
 **Changelog**
 
-2.1.0 beta introduces per-portrait positioning and configurable click actions. In-game verification is pending.
+V1 Beta introduces per-portrait positioning and configurable click actions with animated press feedback. In-game verification is pending.

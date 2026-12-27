@@ -19,7 +19,7 @@ Choose a portrait to adjust its angle, radius offset and icon size. Hold Shift t
 | Ctrl + right | Request an invitation |
 | Alt + left | Open a name field for copying |
 
-Assign or clear actions on the second tab. Range, combat and game permissions apply. No items are exchanged automatically.
+Pressing a badge briefly shrinks its artwork without changing the click area. Assign or clear actions on the second tab. Range, combat and game permissions apply. No items are exchanged automatically.
 
 ## 中文说明
 
@@ -27,4 +27,4 @@ Assign or clear actions on the second tab. Range, combat and game permissions ap
 
 ## Release status
 
-2.1.0 beta. Tested with mocked Lua 5.1 APIs. In-game verification is pending. The game supplies all portrait and class textures at runtime.
+V1 Beta. Tested with mocked Lua 5.1 APIs. In-game verification is pending. The game supplies all portrait and class textures at runtime.

@@ -119,17 +119,52 @@ local function disc(b,layer,inset,r,g,blue)
     return t
 end
 
+-- Animate the artwork only. Keep the button and its hit area stationary.
+local function animate(self,dt)
+    local a=self.motion
+    a.time=a.time+dt
+    local t=math.min(1,a.time/a.duration)
+    a.scale=a.goal+(a.start-a.goal)*(1-t)^2
+    a:SetScale(a.scale)
+    if t==1 then self:SetScript("OnUpdate",nil) end
+end
+
+local function press(self,down)
+    local a=self.motion
+    a.start,a.goal,a.time,a.duration=a.scale,down and .86 or 1,0,down and .065 or .12
+    self:SetScript("OnUpdate",animate)
+    if down then animate(self,.012) end
+end
+
+local function release(self)
+    if self.motion.goal~=1 then press(self,false) end
+end
+
 local function create(host,kind)
     local b=CreateFrame("Button",nil,host)
     b.host,b.kind=host,kind
     b:SetFrameLevel(host:GetFrameLevel()+10)
-    disc(b,0,0,.10,.065,.035)
-    disc(b,1,1,.90,.70,.31)
-    disc(b,2,2,.12,.09,.04)
-    b.icon=disc(b,3,2.8)
+    local art=CreateFrame("Frame",nil,b)
+    b.motion=art
+    art.scale,art.goal=1,1
+    art:SetPoint("CENTER",b,"CENTER")
+    art:EnableMouse(false)
+    disc(art,0,0,.10,.065,.035)
+    disc(art,1,1,.90,.70,.31)
+    disc(art,2,2,.12,.09,.04)
+    b.icon=disc(art,3,2.8)
     b.icon:SetTexture("Interface\\GLUES\\CHARACTERCREATE\\UI-CHARACTERCREATE-CLASSES")
     b:RegisterForClicks("LeftButtonUp","RightButtonUp")
-    b:SetScript("OnMouseDown",function(self)
+    b:SetScript("OnMouseUp",release)
+    b:SetScript("OnHide",function(self)
+        self:SetScript("OnUpdate",nil)
+        self.motion.scale,self.motion.goal=1,1
+        self.motion:SetScale(1)
+        self.guid=nil
+    end)
+    b:SetScript("OnMouseDown",function(self,button)
+        if button~="LeftButton" and button~="RightButton" then return end
+        press(self,true)
         local unit=resolve(self)
         local guid=unit and UnitGUID(unit)
         self.guid=readable(guid) and guid or nil
@@ -140,7 +175,7 @@ local function create(host,kind)
         if not ok then note("客户端未允许此操作，请使用头像菜单。") end
     end)
     b:SetScript("OnEnter",tooltip)
-    b:SetScript("OnLeave",function() GameTooltip:Hide() end)
+    b:SetScript("OnLeave",function(self) release(self) GameTooltip:Hide() end)
     badges[host]=b
     return b
 end
@@ -164,6 +199,7 @@ local function update(host,kind)
     b:ClearAllPoints()
     b:SetPoint("CENTER",portrait,"CENTER",radius*math.cos(angle),radius*math.sin(angle))
     b:SetSize(cfg.size,cfg.size)
+    b.motion:SetSize(cfg.size,cfg.size)
     b.icon:SetTexCoord(unpack(coords))
     b:EnableMouse(db.quickActions)
     b:Show()

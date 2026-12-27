@@ -3,7 +3,7 @@
 ## Title-zhCN: 职业徽章 · ClassBadge
 ## Notes: Class icons on portraits with optional click actions. /badge
 ## Notes-zhCN: 自定义头像职业徽章及点击操作。输入 /badge 打开设置。
-## Version: 2.1.0
+## Version: V1 Beta
 ## DefaultState: enabled
 ## SavedVariablesPerCharacter: ClassBadgeDB
 ## OptionalDeps: ClassIcons
