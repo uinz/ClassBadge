@@ -1,0 +1,59 @@
+name: ClassBadge
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y lua5.1
+          luac5.1 -p Badges.lua Options.lua
+          grep -qx '## Interface: 16001' ClassBadge.toc
+          test "$(grep -E '\.lua$' ClassBadge.toc)" = "$(printf 'Badges.lua\nOptions.lua')"
+  release:
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: classbadge-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^## Version: //p' ClassBadge.toc)
+          [[ "$version" =~ ^V[0-9]+(\.[0-9]+)*(\ Beta(\ [0-9]+)?)?$ ]]
+          slug=${version// /-}
+          tag=${slug,,}
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "$tag"; fi
+          file="ClassBadge-$slug.zip"
+          mkdir ClassBadge
+          cp ClassBadge.toc Badges.lua Options.lua ClassBadge/
+          zip -X "$file" ClassBadge/*
+          unzip -t "$file"
+          flags=()
+          if [[ "$tag" == *-beta* ]]; then flags+=(--prerelease); fi
+          if gh release view "$tag" --json isDraft >/dev/null 2>&1; then
+            test "$(gh release view "$tag" --json isDraft -q .isDraft)" = true
+            gh release upload "$tag" "$file" --clobber
+            gh release edit "$tag" --draft=false --target "$GITHUB_SHA" "${flags[@]}"
+          else
+            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "ClassBadge $version" --generate-notes "${flags[@]}"
+          fi
