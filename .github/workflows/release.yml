@@ -5,6 +5,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      curseforge_only:
+        description: Upload the current published ZIP to CurseForge only (first upload or retry)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,11 +25,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y lua5.1
           luac5.1 -p Badges.lua Options.lua
-          grep -qx '## Interface: 16001' ClassBadge.toc
-          test "$(grep -E '\.lua$' ClassBadge.toc)" = "$(printf 'Badges.lua\nOptions.lua')"
+          bash .github/package.sh
+      - name: Test release paths offline
+        run: bash .github/test-release.sh
   release:
     needs: check
-    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -33,27 +39,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Package and publish
+      - name: Publish new versions to GitHub
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          version=$(sed -n 's/^## Version: //p' ClassBadge.toc)
-          [[ "$version" =~ ^V[0-9]+(\.[0-9]+)*(\ Beta(\ [0-9]+)?)?$ ]]
-          slug=${version// /-}
-          tag=${slug,,}
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "$tag"; fi
-          file="ClassBadge-$slug.zip"
-          mkdir ClassBadge
-          cp ClassBadge.toc Badges.lua Options.lua ClassBadge/
-          zip -X "$file" ClassBadge/*
-          unzip -t "$file"
-          flags=()
-          if [[ "$tag" == *-beta* ]]; then flags+=(--prerelease); fi
-          if gh release view "$tag" --json isDraft >/dev/null 2>&1; then
-            test "$(gh release view "$tag" --json isDraft -q .isDraft)" = true
-            gh release upload "$tag" "$file" --clobber
-            gh release edit "$tag" --draft=false --target "$GITHUB_SHA" "${flags[@]}"
-          else
-            gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "ClassBadge $version" --generate-notes "${flags[@]}"
-          fi
+          MARKET_ONLY: ${{ inputs.curseforge_only || false }}
+        run: bash .github/package.sh publish
+      - name: Submit the same ZIP to CurseForge
+        if: steps.publish.outputs.upload == 'true'
+        env:
+          CF_PROJECT: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          MARKET_ONLY: ${{ inputs.curseforge_only || false }}
+        run: bash .github/curseforge.sh
