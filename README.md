@@ -8,6 +8,8 @@ Extract the release ZIP into the game's Interface/AddOns folder. Check that Clas
 
 Choose a portrait to adjust its angle, radius offset and icon size. Hold Shift to change values by five. Settings are saved per character. To keep the icons without mouse actions, disable 快捷操作. ClassIcons Reborn is optional. ClassBadge hides its duplicate icons while enabled.
 
+ClassicUI Forever is optional. When loaded, its tracking button rim frames the class icon. Otherwise ClassBadge uses its own gold rim.
+
 ## Default clicks
 
 | Gesture | Action |

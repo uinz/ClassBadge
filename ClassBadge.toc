@@ -6,7 +6,7 @@
 ## Version: V1 Beta
 ## DefaultState: enabled
 ## SavedVariablesPerCharacter: ClassBadgeDB
-## OptionalDeps: ClassIcons
+## OptionalDeps: ClassIcons, ClassicUIForever
 
 Badges.lua
 Options.lua

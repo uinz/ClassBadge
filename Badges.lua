@@ -150,10 +150,21 @@ local function create(host,kind)
     art:SetPoint("CENTER",b,"CENTER")
     art:EnableMouse(false)
     disc(art,0,0,.10,.065,.035)
-    disc(art,1,1,.90,.70,.31)
+    local gold=disc(art,1,1,.90,.70,.31)
     disc(art,2,2,.12,.09,.04)
     b.icon=disc(art,3,2.8)
     b.icon:SetTexture("Interface\\GLUES\\CHARACTERCREATE\\UI-CHARACTERCREATE-CLASSES")
+    -- Optional ClassicUI Forever ring. Its visible area occupies part of a 64px sheet.
+    if C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded("ClassicUIForever") then
+        local ring=art:CreateTexture(nil,"OVERLAY")
+        ring:SetAllPoints(art)
+        ring:SetTexCoord(3/64,35/64,2/64,34/64)
+        if ring:SetTexture("Interface\\AddOns\\ClassicUIForever\\media\\EraMinimapTrackingBorder.blp") then
+            gold:Hide()
+        else
+            ring:Hide()
+        end
+    end
     b:RegisterForClicks("LeftButtonUp","RightButtonUp")
     b:SetScript("OnMouseUp",release)
     b:SetScript("OnHide",function(self)
@@ -184,7 +195,7 @@ local function update(host,kind)
     if not host then return end
     local cfg=db[kind]
     local container=host.PlayerFrameContainer or host.TargetFrameContainer
-    local portrait=host.portrait or host.Portrait or (container and container.Portrait)
+    local portrait=host.portrait or host.Portrait or (container and (container.PlayerPortrait or container.Portrait))
     if not portrait or not db.classButtons or not cfg.enabled then return end
     local b=badges[host] or create(host,kind)
     local unit,class=resolve(b)
