@@ -14,4 +14,4 @@ Designed for the default unit frames in WoW Forever 1.60.1. Settings are saved p
 
 **Changelog**
 
-V1 Beta introduces per-portrait positioning and configurable click actions with animated press feedback. The badge uses ClassicUI Forever’s tracking border when available. In-game verification is pending.
+V1 Beta 2 replaces click cycling with dropdown menus for all eight shortcuts. Existing bindings are preserved. The settings panel now displays inactive tabs and help text without stray color codes.

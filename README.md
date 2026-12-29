@@ -33,4 +33,4 @@ Pressing a badge briefly shrinks its artwork without changing the click area. As
 
 ## Release status
 
-V1 Beta. Tested with mocked Lua 5.1 APIs. In-game verification is pending. The game supplies all portrait and class textures at runtime.
+V1 Beta 2. The new dropdowns passed mocked Lua 5.1 tests. In-game verification of the dropdowns is pending. The game supplies all portrait and class textures at runtime.
