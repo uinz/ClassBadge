@@ -66,7 +66,7 @@ local function build()
     local a=button(p,18,36,150,function() clicks=false end)
     local b=button(p,176,36,150,function() clicks=true end)
     local function title(text,active)
-        return active and "|cffffd477"..text.."|r" or "|ffb5b5b5"..text.."|r"
+        return (active and "|cffffd477" or "|cffb5b5b5")..text.."|r"
     end
     watch(function()
         a:SetText(title("徽章外观",not clicks))
@@ -113,7 +113,7 @@ local function build()
     step(150,"angle","角度",0,359)
     step(185,"radius","半径偏移",-15,25)
     step(220,"size","图标大小",14,40)
-    label(look,21,262,"|ffbcbcbc按住 Shift 每次调 5 格，半径为正时向外移。|r")
+    label(look,21,262,"|cffbcbcbc按住 Shift 每次调 5 格，半径为正时向外移。|r")
     check(actions,18,73,"启用徽章快捷操作",function() return db.quickActions end,function(v) db.quickActions=v end)
     label(actions,126,109,"左键")
     label(actions,246,109,"右键")
@@ -135,7 +135,7 @@ local function build()
         bind(mod.."Left",87,y)
         bind(mod.."Right",209,y)
     end
-    label(actions,21,262,"|ffbcbcbc左键选下一项，右键选上一项。|r")
+    label(actions,21,262,"|cffbcbcbc左键选下一项，右键选上一项。|r")
     local reset=button(p,18,295,150,function()
         if clicks then ns.resetClicks() else ns.resetUnit(unit) end
         ns.refresh()
