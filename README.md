@@ -2,7 +2,7 @@
 
 Class icons on player, target, party and focus portraits in World of Warcraft: Forever (1.60.1, interface 16001). The settings and tooltips are currently in Simplified Chinese.
 
-<img src="docs/images/classbadge-in-game.png" width="666" alt="Class badges on the upper left of the target portrait and the upper right of each party portrait">
+<img src="docs/images/classbadge-in-game.png" width="852" alt="Class badges on the player and target portraits at the top, four party portraits on the left and the focus portrait on the right">
 
 ## Installation
 
@@ -27,7 +27,7 @@ Pressing a badge briefly shrinks its artwork without changing the click area. As
 
 ## 中文说明
 
-[查看游戏截图](docs/images/classbadge-in-game.png)。目标头像的左上角和四名队友头像的右上角都显示了职业徽章。
+[查看游戏截图](docs/images/classbadge-in-game.png)。自己和队友的职业徽章位于头像右上角，目标和焦点的徽章位于头像左上角。
 
 安装后输入 `/badge`。在「徽章外观」中分别调整自己、目标、小队和焦点的角度、半径和尺寸。在「点击操作」中左键选择下一项，右键选择上一项。选择「无操作」可解绑。
 
