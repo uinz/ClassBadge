@@ -118,16 +118,17 @@ local function build()
     label(actions,126,109,"左键")
     label(actions,246,109,"右键")
     local function bind(key,x,y)
-        local btn=button(actions,x,y,114,function(mouse)
-            for i,v in ipairs(ns.actions) do
-                if db.binds[key]==v then
-                    local delta=mouse=="RightButton" and -1 or 1
-                    db.binds[key]=ns.actions[(i-1+delta)%#ns.actions+1]
-                    break
-                end
+        local menu=CreateFrame("DropdownButton",nil,actions,"WowStyle1DropdownTemplate")
+        menu:SetWidth(114)
+        menu:SetPoint("TOPLEFT",x,-y)
+        menu:SetupMenu(function(_,root)
+            for _,action in ipairs(ns.actions) do
+                root:CreateRadio(ns.text[action],
+                    function() return db.binds[key]==action end,
+                    function() db.binds[key]=action end)
             end
         end)
-        watch(function() btn:SetText(ns.text[db.binds[key]]) end)
+        watch(function() if clicks then menu:GenerateMenu() end end)
     end
     for i,mod in ipairs({"","Shift","Ctrl","Alt"}) do
         local y=128+31*(i-1)
@@ -135,7 +136,7 @@ local function build()
         bind(mod.."Left",87,y)
         bind(mod.."Right",209,y)
     end
-    label(actions,21,262,"|cffbcbcbc左键选下一项，右键选上一项。|r")
+    label(actions,21,262,"|cffbcbcbc从下拉菜单选择动作，选「无操作」解绑。|r")
     local reset=button(p,18,295,150,function()
         if clicks then ns.resetClicks() else ns.resetUnit(unit) end
         ns.refresh()

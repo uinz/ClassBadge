@@ -29,7 +29,7 @@ Pressing a badge briefly shrinks its artwork without changing the click area. As
 
 [查看游戏截图](docs/images/classbadge-in-game.png)。自己和队友的职业徽章位于头像右上角，目标和焦点的徽章位于头像左上角。
 
-安装后输入 `/badge`。在「徽章外观」中分别调整自己、目标、小队和焦点的角度、半径和尺寸。在「点击操作」中左键选择下一项，右键选择上一项。选择「无操作」可解绑。
+安装后输入 `/badge`。在「徽章外观」中分别调整自己、目标、小队和焦点的角度、半径和尺寸。在「点击操作」中，用对应的下拉菜单选择动作。选择「无操作」可解绑。
 
 ## Release status
 
