@@ -1,9 +1,11 @@
 ## Interface: 16001
 ## Title: ClassBadge
-## Title-zhCN: 职业徽章 · ClassBadge
+## Title-zhCN: 职业徽章
+## Title-zhTW: 職業徽章
 ## Notes: Class icons on portraits with optional click actions. /badge
 ## Notes-zhCN: 自定义头像职业徽章及点击操作。输入 /badge 打开设置。
-## Version: V1 Beta 2
+## Notes-zhTW: 自訂頭像職業徽章與點擊操作。輸入 /badge 開啟設定。
+## Version: V1.0
 ## DefaultState: enabled
 ## SavedVariablesPerCharacter: ClassBadgeDB
 ## OptionalDeps: ClassIcons, ClassicUIForever

@@ -1,26 +1,19 @@
-# ClassBadge screenshots
+# ClassBadge 1.0 gallery
 
 ## Unit frame styles
 
-**Classic UI Forever · Bronze**
+![ClassicUI Forever in bronze, silver and gold, dark, and the default WoW interface](../gallery/02-frame-styles.jpg)
 
-![Bronze portrait frames and badge rims](classbadge-classicui-bronze.png)
+[Bronze](classbadge-classicui-bronze.png) · [Silver and gold](classbadge-classicui-silver-gold.png) · [Dark](classbadge-paladin.png) · [Default interface](classbadge-default-ui.png)
 
-**Classic UI Forever · Silver and gold**
+## Creature badges
 
-![Silver portrait frames with gold accents and matching badge rims](classbadge-classicui-silver-gold.png)
+![Caster, undead, beast and slime badges](../gallery/03-creatures.jpg)
 
-**Default WoW Forever UI**
+[Spellbook](classbadge-caster.png) · [Undead](classbadge-undead.png) · [Carrion worm](classbadge-carrion-worm.png) · [Slime](classbadge-slime.png)
 
-![Default player and target frames with gold-rimmed badges](classbadge-default-ui.png)
+## Party and focus
 
-## CurseForge gallery checklist
+![Party and focus portraits with default shortcuts](../gallery/01-portraits.jpg)
 
-Upload the original PNGs when the gallery update is requested.
-
-- [ ] [Classic UI Forever – Bronze](classbadge-classicui-bronze.png)
-- [ ] [Classic UI Forever – Silver and gold](classbadge-classicui-silver-gold.png)
-- [ ] [Default WoW Forever UI](classbadge-default-ui.png)
-- [ ] [Carrion worm](classbadge-carrion-worm.png)
-- [ ] [Paladin](classbadge-paladin.png)
-- [ ] [Slime](classbadge-slime.png)
+[Full-resolution screenshot](classbadge-in-game.png)
