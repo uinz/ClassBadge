@@ -93,6 +93,15 @@ for id,info in pairs({
  ns.refresh()
  assert(b.visible and b.icon.texture:find(info[2]))
 end
+for _,name in ipairs({"泼毒者","泼读者","喷胆者","吞咽者拉姆斯登","Venom Belcher","Bile Spewer","Ramstein the Gorger"}) do
+ units.target={name=name,type="未指定"}
+ units.targettarget={name=name,type="亡灵",typeID=6}
+ units.focus={name=name}
+ ns.refresh()
+ for _,button in ipairs({b,tot.b,FocusFrame.b}) do
+    assert(button.visible and button.icon.texture:find("Ability_DualWield"),name)
+ end
+end
 units.target={name="腐烂的食尸鬼",type="Undead"}
 ns.refresh()
 attack("SWING_DAMAGE")

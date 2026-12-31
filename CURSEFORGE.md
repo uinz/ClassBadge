@@ -30,9 +30,8 @@ Settings are saved per character. English, Simplified Chinese and Traditional Ch
 
 **Changelog**
 
-ClassBadge 1.0 is the first stable release for WoW Forever 1.60.1.
+ClassBadge 1.0.1
 
-- Added a proportional target-of-target badge, creature and combat role icons, and individual name sizes.
-- Matched badge borders to ClassicUI Forever and kept standalone support for the default interface.
-- Added English and Traditional Chinese alongside Simplified Chinese.
-- Made enemy badges display-only. Removed name copying and hid position controls while preserving saved positions.
+- Fixed missing badges for Venom Belcher, Bile Spewer and Ramstein the Gorger in Stratholme. They now default to crossed blades.
+- Updated the project icon using an in-game portrait and mage badge.
+- Switched to semantic versioning. The CurseForge file display name now shows just the version number.

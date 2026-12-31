@@ -5,7 +5,7 @@
 ## Notes: Class icons on portraits with optional click actions. /badge
 ## Notes-zhCN: 自定义头像职业徽章及点击操作。输入 /badge 打开设置。
 ## Notes-zhTW: 自訂頭像職業徽章與點擊操作。輸入 /badge 開啟設定。
-## Version: V1.0
+## Version: 1.0.1
 ## DefaultState: enabled
 ## SavedVariablesPerCharacter: ClassBadgeDB
 ## OptionalDeps: ClassIcons, ClassicUIForever

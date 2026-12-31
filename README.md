@@ -2,7 +2,7 @@
 
 **For the best visual match, use ClassBadge with ClassicUI Forever.** ClassBadge uses ClassicUI Forever’s tracking button border for its badges. With the default WoW Forever UI, it uses its own gold border and works without any other addons. [Compare the frame styles](docs/images/README.md#unit-frame-styles).
 
-ClassBadge 1.0 adds class and creature badges to portraits in World of Warcraft: Forever (1.60.1, interface 16001). ClassBadge follows the game language. It supports English, Simplified Chinese and Traditional Chinese, with English for other clients.
+ClassBadge adds class and creature badges to portraits in World of Warcraft: Forever (1.60.1, interface 16001). ClassBadge follows the game language. It supports English, Simplified Chinese and Traditional Chinese, with English for other clients.
 
 <img src="docs/gallery/01-portraits.jpg" width="852" alt="Class badges on the player and target portraits at the top, four party portraits on the left and the focus portrait on the right">
 

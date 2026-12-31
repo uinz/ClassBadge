@@ -121,7 +121,12 @@ local roleNames={
     slime={"软泥怪","软浆怪","泥浆怪","淤泥怪","污泥怪","粘液怪","黏液怪","軟泥怪","軟漿怪","泥漿怪","汙泥怪","ooze","slime","sludge"},
     caster={"法師","術士","巫師","牧師","治療師","治療者","醫師","薩滿","巫醫","元素師","咒術師","占卜師","法师","术士","巫师","祭司","牧师","治疗师","治疗者","医师","萨满","施法者","巫医","元素师","咒术师","占卜师","mage","warlock","priest","healer","shaman","sorcerer","wizard"},
     ranged={"弓箭手","弩手","射手","火槍手","槍砲手","擲斧者","火枪手","枪炮手","掷斧者","投斧手","archer","rifleman","sharpshooter","marksman","axethrower"},
-    melee={"戰士","劍士","劍客","鬥士","战士","剑士","剑客","狂战士","刺客","斗士","刀斧手","warrior","swordsman","berserker","assassin"},
+    melee={
+        "泼毒者","泼读者","喷胆者","吞咽者拉姆斯登",
+        "潑毒者","噴膽者","吞嚥者拉姆斯登",
+        "venom belcher","bile spewer","ramstein the gorger",
+        "戰士","劍士","劍客","鬥士","战士","剑士","剑客","狂战士","刺客","斗士","刀斧手","warrior","swordsman","berserker","assassin",
+    },
 }
 local function namedRole(name,role)
     for _,word in ipairs(roleNames[role]) do
